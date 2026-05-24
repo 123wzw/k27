@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>端到端加密协同编辑器</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="toolbar">
+      <div class="logo">
+        <span class="lock-icon">🔒</span>
+        <h1>加密协同编辑器</h1>
+      </div>
+      <div class="connection-info">
+        <span class="status-indicator" id="statusIndicator"></span>
+        <span id="connectionStatus">未连接</span>
+        <span class="peer-count" id="peerCount">0 个对等方</span>
+      </div>
+      <div class="controls">
+        <button id="runBtn" class="btn btn-success">▶ 运行代码</button>
+        <button id="shareBtn" class="btn btn-primary">分享连接</button>
+        <button id="copyKeyBtn" class="btn btn-secondary">复制密钥</button>
+      </div>
+    </header>
+
+    <div class="connection-panel" id="connectionPanel">
+      <div class="panel-content">
+        <h3>🔗 连接设置</h3>
+        <div class="form-group">
+          <label for="roomName">房间名称：</label>
+          <input type="text" id="roomName" placeholder="输入房间名称或随机生成">
+          <button id="generateRoomBtn" class="btn btn-small">生成</button>
+        </div>
+        <div class="form-group">
+          <label for="secretKey">加密密钥：</label>
+          <input type="password" id="secretKey" placeholder="输入密钥或自动生成">
+          <button id="generateKeyBtn" class="btn btn-small">生成</button>
+          <button id="toggleKeyBtn" class="btn btn-small">显示</button>
+        </div>
+        <div class="form-actions">
+          <button id="connectBtn" class="btn btn-primary">连接</button>
+          <button id="disconnectBtn" class="btn btn-danger" disabled>断开</button>
+        </div>
+        <div class="share-section">
+          <p class="share-hint">💡 分享以下链接给协作者以加入同一房间：</p>
+          <div class="share-link">
+            <input type="text" id="shareLink" readonly placeholder="连接后显示分享链接">
+            <button id="copyLinkBtn" class="btn btn-small" disabled>复制</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-wrapper">
+      <main class="editor-container">
+        <div id="monacoEditor"></div>
+      </main>
+      
+      <aside class="output-panel" id="outputPanel">
+        <div class="output-header">
+          <span class="output-title">📤 执行结果</span>
+          <div class="output-controls">
+            <button id="clearOutputBtn" class="btn btn-small btn-secondary">清空</button>
+            <button id="toggleOutputBtn" class="btn btn-small btn-secondary">收起</button>
+          </div>
+        </div>
+        <div class="output-content" id="outputContent">
+          <div class="output-placeholder">
+            点击「运行代码」按钮执行编辑器中的 JavaScript 代码
+          </div>
+        </div>
+      </aside>
+    </div>
+    
+    <iframe id="sandboxIframe" sandbox="allow-scripts" style="display: none;"></iframe>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <span id="cursorPosition">行 1, 列 1</span>
+      </div>
+      <div class="status-right">
+        <span id="encryptionStatus">🔐 端到端加密</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
